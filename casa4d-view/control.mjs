@@ -1,0 +1,7 @@
+export async function prepareCommand(api,args){
+ const deviceId=args.deviceId||args.device_id,action=args.action;if(typeof deviceId!=='string'||!['on','off','temperature','activate'].includes(action))throw Error('Escolha um aparelho e uma ação válidos.');
+ const idempotencyKey=crypto.randomUUID();const prepared=await api('/barbara/api/ia/comando','POST',{phase:'prepare',idempotencyKey,deviceId,action,...(action==='temperature'?{value:args.value}:{})});
+ if(prepared.status!=='confirmation_required'||typeof prepared.confirmation!=='string'||!prepared.confirmation||!Number.isFinite(prepared.expiresAt)||prepared.idempotencyKey!==idempotencyKey||prepared.deviceId!==deviceId||prepared.action!==action||(action==='temperature'&&prepared.value!==args.value))throw Error('Não foi possível preparar esta ação.');return prepared;
+}
+export async function confirmCommand(api,prepared){if(!prepared||prepared.status!=='confirmation_required'||!Number.isFinite(prepared.expiresAt)||prepared.expiresAt*1000<Date.now())throw Error('A confirmação expirou. Solicite a ação novamente.');const result=await api('/barbara/api/ia/comando','POST',{phase:'confirm',idempotencyKey:prepared.idempotencyKey,confirmation:prepared.confirmation,consent:true});return {...result,confirmed:result.status==='confirmed'&&result.confirmed===true&&!!result.state?.observedAt};}
+export function actionLabel(command){return ({on:'Ligar',off:'Desligar',activate:'Ativar cena',temperature:'Ajustar temperatura para '+command.value+' °C'})[command.action]+' · '+command.name;}

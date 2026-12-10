@@ -1,0 +1,135 @@
+<!doctype html>
+<html data-barbara-touch lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0A1334">
+<meta name="robots" content="noindex,nofollow">
+<title>Barbara iA Bem-vindo</title>
+<style>
+@font-face{font-family:"Outfit";font-style:normal;font-display:swap;font-weight:100 900;src:url(/app-barbara/assets/outfit.woff2) format("woff2")}
+@font-face{font-family:"Syne";font-style:normal;font-display:swap;font-weight:400 800;src:url(/app-barbara/assets/syne.woff2) format("woff2")}
+@font-face{font-family:"Space Mono";font-style:normal;font-display:swap;font-weight:400;src:url(/app-barbara/assets/mono.woff2) format("woff2")}
+@font-face{font-family:"Space Mono";font-style:normal;font-display:swap;font-weight:700;src:url(/app-barbara/assets/mono.woff2) format("woff2")}
+[hidden]{display:none!important}
+
+/* Layout: uma coluna estreita, uma tela por passo, como o fluxo que o cliente vê no celular depois de pagar */
+:root{
+  --bg:#0A1334; --panel:#0a141c; --line:#16303d; --fg:#e9f6fb; --mute:#8aa6b3;
+  --c1:#DA6F3B; --c2:#267BA8; --ok:#33d17a;
+  --display:"Syne","Outfit",system-ui,sans-serif;
+  --body:"Outfit",system-ui,-apple-system,sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px;
+  background-image:radial-gradient(60% 40% at 50% 0%,rgba(38,123,168,.22),transparent 70%),radial-gradient(40% 30% at 90% 30%,rgba(218,111,59,.08),transparent 70%);background-attachment:fixed}
+.wrap{max-width:460px;margin:0 auto;display:grid;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;letter-spacing:.14em;font-size:15px;color:var(--fg)}
+.logo svg{width:28px;height:28px}
+.prev{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.steps{display:flex;gap:6px}
+.steps button{flex:1;height:4px;border:0;border-radius:4px;background:var(--line);cursor:pointer;padding:0}
+.steps button.on{background:linear-gradient(90deg,var(--c1),var(--c2))}
+.lab{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--c1)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,36px);line-height:1.08;margin:6px 0 0;text-wrap:balance}
+h1 .gt{background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);margin:0;max-width:60ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+label{font-size:14px;color:var(--fg);font-weight:500}
+input{width:100%;box-sizing:border-box;background:#050c12;border:1px solid var(--line);border-radius:12px;color:var(--fg);font:inherit;padding:14px;font-size:17px}
+input:focus{outline:2px solid var(--c1);outline-offset:1px;border-color:transparent}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.btn{appearance:none;border:0;border-radius:14px;padding:15px 18px;font:600 16px var(--body);cursor:pointer;width:100%;color:#021016;background:linear-gradient(90deg,var(--c1),#3fa8ff)}
+.btn:focus-visible,.g:focus-visible,.steps button:focus-visible,.back:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+.g{appearance:none;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#1f1f1f;border:0;border-radius:14px;padding:14px;font:500 16px var(--body);cursor:pointer}
+.g svg{width:22px;height:22px}
+.back{appearance:none;background:none;border:0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;justify-self:start;padding:4px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#050c12;border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{appearance:none;border:0;border-radius:10px;padding:11px 8px;font:500 15px var(--body);color:var(--mute);background:none;cursor:pointer}
+.seg button.on{background:linear-gradient(90deg,rgba(218,111,59,.18),rgba(38,123,168,.25));color:var(--fg);box-shadow:inset 0 0 0 1px rgba(218,111,59,.45)}
+.seg button:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.err{color:#ff8a80;font-size:13px;margin:0}
+/* bloco de segurança */
+.safe{border-radius:18px;padding:18px;display:grid;gap:12px;background:linear-gradient(160deg,rgba(51,209,122,.10),rgba(218,111,59,.04));border:1px solid rgba(51,209,122,.35)}
+.safe h2{font-family:var(--display);font-size:19px;margin:0;display:flex;gap:10px;align-items:center}
+.safe h2 svg{width:22px;height:22px;flex:none}
+.safe ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.safe li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:14.5px;color:#cfe6ee}
+.safe li b{color:var(--fg);font-weight:600}
+.safe li i{font-style:normal;color:var(--ok);font-weight:700}
+/* tela do google simulada */
+.gwin{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;color:#1f1f1f}
+.gbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f1f3f4;font:12px var(--mono);color:#3c4043}
+.gbar svg{width:12px;height:12px}
+.gbody{padding:16px;display:grid;gap:8px;font-size:14px}
+.gbody .gl{font-size:20px;font-weight:500}
+.gbody .fake{border:1px solid #c4c7c5;border-radius:6px;padding:10px;color:#5f6368}
+.note{font-size:13px;color:var(--mute);margin:0}
+.plan{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.plan b{font-family:var(--display);font-size:20px}
+.price{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:22px;color:var(--c1);white-space:nowrap}
+.price small{font-size:12px;color:var(--mute)}
+.done{display:grid;gap:10px}
+.row{display:flex;gap:10px;align-items:center;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);flex:none}
+.plans{display:grid;gap:8px}
+.pl{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px}
+button.pl{appearance:none;background:none;color:var(--fg);font:inherit;cursor:pointer;width:100%;text-align:left}
+.pl.sel{border-color:var(--c1)}
+.pl span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--fg)}
+footer{text-align:center;font-size:12px;color:var(--mute);display:grid;gap:4px}
+@media (prefers-reduced-motion:no-preference){.scr{animation:in .35s ease}@keyframes in{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+.wa{background:#0b141a;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.wah{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1f2c34;font-size:14px}
+.wah .av{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff 0 8%,var(--c1) 9% 34%,var(--c2) 35% 60%,#0A1334 61%);flex:none}
+.wah small{display:block;color:var(--mute);font-size:12px}
+.wab{padding:14px;display:grid;gap:8px;background:#0b141a}
+.bub{background:#1f2c34;color:#e9edef;border-radius:0 12px 12px 12px;padding:10px 12px;font-size:14.5px;line-height:1.45;max-width:92%;white-space:pre-line;overflow-wrap:anywhere}
+.bub a{color:#53bdeb}
+.bub .t{display:block;text-align:right;font-size:11px;color:#8696a0;margin-top:4px}
+.tel{display:grid;grid-template-columns:auto 1fr;gap:8px}
+.tel span{display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:#050c12;font-family:var(--mono)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#cfe6ee}
+.chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--c1)}
+[hidden]{display:none!important}
+.seg3{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:6px;background:#050c12;border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg3 button{appearance:none;border:0;border-radius:10px;padding:10px 6px;font:500 14px var(--body);color:var(--mute);background:none;cursor:pointer;display:grid;gap:2px;line-height:1.2}
+.seg3 button small{font-size:10.5px;color:var(--ok);font-family:var(--mono)}
+.seg3 button.on{background:linear-gradient(90deg,rgba(218,111,59,.18),rgba(38,123,168,.25));color:var(--fg);box-shadow:inset 0 0 0 1px rgba(218,111,59,.45)}
+.seg3 button:focus-visible,.help:focus-visible,.amz:focus-visible,.lnk:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.best{margin:0;font-size:14.5px;color:#cfe6ee}
+.amz{appearance:none;width:100%;border:0;border-radius:14px;padding:14px;font:600 16px var(--body);cursor:pointer;background:#ffd814;color:#0f1111}
+.lnk{appearance:none;background:none;border:0;color:var(--c1);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.ajuda{border-top:1px solid var(--line);padding-top:10px}
+.ajuda summary{cursor:pointer;color:var(--c1);font-size:14.5px}
+.ajuda ol,.passos{margin:10px 0 6px;padding-left:20px;display:grid;gap:8px;font-size:14.5px;color:#cfe6ee}
+.passos{margin:0}
+.help{appearance:none;width:100%;background:none;border:1px dashed var(--line);border-radius:14px;color:var(--fg);padding:13px;font:500 15px var(--body);cursor:pointer}
+#plantaForm:has(#plantaFiles:focus-visible) label[for="plantaFiles"]{outline:2px solid var(--c1);outline-offset:3px}
+
+.device-review{display:grid;gap:8px;max-height:55vh;overflow:auto;padding:4px 2px;margin-bottom:12px}
+.device-row{display:flex;align-items:center;gap:8px}
+.device-row input{flex:1;min-width:0}
+#plantaNames{list-style:none;margin:0;padding:0!important}
+#plantaNames li{display:inline-block;color:#ffd1d1;border:1px solid #f87171;border-radius:999px;padding:7px 12px}
+#onboardingDone a.btn{display:block;text-decoration:none;text-align:center;box-sizing:border-box}
+#onboardingDone a.btn[hidden]{display:none}
+</style>
+
+<link rel="stylesheet" href="/app-barbara/assets/barbara-theme.css?v=final20261201"><link rel="icon" href="/app-barbara/assets/barbara-icon.png?v=final20261201" type="image/png"><script src="/app-barbara/assets/github-transport.js?v=personal20261201"></script><script src="/app-barbara/assets/sessao-ativa.js?v=20261203"></script><style>input,textarea,select{font-size:16px!important}html{-webkit-text-size-adjust:100%;touch-action:manipulation}</style><link rel="apple-touch-icon" href="/app-barbara/assets/barbara-icon.png?v=final20261201"><link rel="stylesheet" href="/app-barbara/assets/barbara-touch.css?v=mobile20261202"><script src="/app-barbara/zoom.js?v=mobile20261202"></script></head>
+<body>
+<div class="wrap"><div class="top"><a class="logo" href="https://www.vinciautomacao.com/barbara/"><canvas class="barbara-mark barbara-symbol" data-barbara-orbital data-barbara-variant="mark" role="img" aria-label="Símbolo Barbara iA"></canvas><span class="brand-text">Barbara iA<small>Casa Super Inteligente</small></span></a></div>
+<section class="scr"><div class="wrap"><div><span class="lab">Acesso</span><h1>Conheça a <span class="gt">Barbara iA</span></h1><p class="lead">Entre com o seu telefone. No primeiro acesso você cria a sua senha.</p></div>
+<div class="card"><a class="btn" href="/app-barbara/login/pessoal.html" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Entrar com meu telefone</a></div>
+<form class="card" id="signupForm" hidden><label for="nm">Como você quer ser chamado?</label><input id="nm" name="nome" type="text" autocomplete="nickname" maxlength="40" required placeholder="Seu nome">
+<label for="ae">E-mail</label><input id="ae" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
+<label for="ap">Crie uma senha</label><input id="ap" name="senha" type="password" autocomplete="new-password" maxlength="128" required placeholder="Sua senha">
+<label for="codigo">Código de acesso aos testes</label><input id="codigo" name="codigo" type="password" autocomplete="off" required placeholder="Código do seu convite">
+<p class="err" id="status" role="status" aria-live="polite"></p><button class="btn" type="submit">Criar acesso e conversar</button></form>
+<div class="safe"><h2>Sua inteligência tem nome: Barbara iA.</h2><p>O núcleo de luz é a presença da Barbara iA. Ao responder por voz, somente ele acompanha a fala.</p></div></div></section>
+</div><script type="module" src="/app-barbara/onboarding/app.js?v=password1"></script><script type="module" src="/app-barbara/assets/barbara-visuals.mjs?v=final20261201"></script></body></html>

@@ -1,0 +1,27 @@
+/* Barbara iA sobre a disposição do Felyx (04/12/2026). Fontes e fundo do Felyx; cores e elementos da Barbara. */
+html:root{
+ --bg:#0A1334;--ink:#F5F8FF;--muted:#AEC0D8;--line:rgba(174,192,216,.16);
+ --accent:#70EAFF;--accent-rgb:112,234,255;--accent-ink:#0A1334;--led:#DA6F3B;
+ --grid:rgba(112,234,255,.04);
+ --panel:#132147;
+}
+/* Planeta da Barbara no lugar do rosto */
+html body #hud#hud#hud#hud .face>:is(img.retrato,video#avatarVideo,canvas#cv,.scan),html body #hud#hud#hud#hud .face img.retrato{display:none!important}
+.face #barbaraPlaneta{position:absolute;inset:auto;left:-18%;top:-18%;width:136%;height:auto;aspect-ratio:1/1;max-width:none;pointer-events:none;transform:scale(calc(1 + var(--fala,0)*.06));filter:drop-shadow(0 0 calc(var(--fala,0)*28px) rgba(112,234,255,calc(var(--fala,0)*.75)));will-change:transform,filter}
+/* Barbara falando: halo azul que pulsa com a voz e um brilho laranja no núcleo (05/12/2026) */
+.face #barbaraHalo{position:absolute;left:50%;top:50%;width:78%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+ transform:translate(-50%,-50%) scale(calc(.9 + var(--fala,0)*.45));opacity:calc(var(--fala,0)*1.1);
+ background:radial-gradient(circle,rgba(218,111,59,.30) 0,rgba(218,111,59,.10) 32%,rgba(112,234,255,.16) 52%,rgba(112,234,255,0) 70%);
+ box-shadow:0 0 0 1px rgba(112,234,255,calc(var(--fala,0)*.55)),0 0 calc(var(--fala,0)*70px) rgba(112,234,255,calc(var(--fala,0)*.35))}
+@media (prefers-reduced-motion:reduce){.face #barbaraHalo{transform:translate(-50%,-50%)}.face #barbaraPlaneta{transform:none}}
+html body #hud#hud#hud#hud .face,html body #hud#hud#hud#hud .orbWrap{overflow:visible!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+/* 4 abas com ícone, como na Barbara */
+html body #hud .appTabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.appTabs button b{display:block;font-size:20px;line-height:1;margin-bottom:4px;font-weight:400}
+.appTabs button span{display:block}
+/* Aba Receitas da Barbara */
+#barbaraReceitas{display:none}
+html body #hud[data-tab="receitas"]>.stage{display:none!important}
+html body #hud[data-tab="receitas"] #barbaraReceitas{display:block;position:relative;z-index:2;padding:16px 16px calc(var(--tabsH,70px) + 24px);max-width:920px;margin:0 auto;min-height:100dvh;box-sizing:border-box}
+#barbaraReceitas [data-view=receitas]{display:block!important}
+#barbaraReceitas h1{font-family:var(--sans);font-weight:500;letter-spacing:.02em}

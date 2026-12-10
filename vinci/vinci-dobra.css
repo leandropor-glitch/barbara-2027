@@ -1,0 +1,124 @@
+/* Todas as regras exigem confirmação de aparelho dobrável. Normal fica intacto. */
+html[data-duo] { --duo-duration:240ms; }
+html[data-duo] [data-duo-region], html[data-duo][data-duo-hud] #hud .stage > .center,
+html[data-duo][data-duo-hud] #hud .stage > .right {
+  box-sizing:border-box; position:fixed!important; margin:0!important; transform:none!important;
+  min-width:0!important; min-height:0!important; max-width:none!important; max-height:none!important;
+  left:calc(var(--duo-0-left) + 12px)!important; top:calc(var(--duo-0-top) + 44px)!important;
+  width:calc(var(--duo-0-width) - 24px)!important; height:calc(var(--duo-0-height) - 56px)!important;
+  overflow:auto!important; transition:width var(--duo-duration),height var(--duo-duration);
+}
+html[data-duo] [data-duo-region="secondary"], html[data-duo][data-duo-hud] #hud .stage > .right {
+  left:calc(var(--duo-1-left) + 12px)!important; top:calc(var(--duo-1-top) + 16px)!important;
+  width:calc(var(--duo-1-width) - 24px)!important; height:calc(var(--duo-1-height) - 150px)!important;
+}
+html[data-duo][data-duo-hud] #hud .stage {display:contents!important}
+html[data-duo][data-duo-hud] #hud .stage > .center {display:grid!important;place-items:center!important;isolation:isolate}
+html[data-duo][data-duo-hud] #hud .stage > .left {display:none!important}
+html[data-duo][data-duo-hud] #hud .stage > .right {display:flex!important; flex-direction:column!important}
+html[data-duo][data-duo-hud] #hud #matrix {display:flex!important;width:100%!important;flex:1 0 auto!important}
+html[data-duo][data-duo-hud] #hud #grid {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+html[data-duo][data-duo-hud] #hud #grid .tile:not([hidden]) {min-height:72px!important;min-width:0!important;font-size:clamp(14px,2vw,22px)!important;white-space:normal!important}
+html[data-duo][data-duo-hud] #hud .orbWrap, html[data-duo][data-duo-hud] #hud .face {
+  position:relative!important;inset:auto!important;width:100%!important;height:100%!important;
+  max-height:100%!important;aspect-ratio:auto!important;transform:none!important;overflow:hidden!important;
+}
+html[data-duo][data-duo-hud] #hud .face video,html[data-duo][data-duo-hud] #hud .face img {object-fit:contain!important;max-height:100%!important}
+html[data-duo][data-duo-hud] #hud #rings {display:none!important}
+html[data-duo][data-duo-hud] #hud > .mic {
+  position:fixed!important;left:calc(var(--duo-1-left) + var(--duo-1-width)/2)!important;
+  top:calc(var(--duo-1-top) + var(--duo-1-height) - 120px)!important;
+  right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;width:56px!important;height:56px!important;z-index:20!important;
+}
+html[data-duo][data-duo-hud] #hud .appTabs {position:fixed!important;left:var(--duo-1-left)!important;right:auto!important;bottom:0!important;width:var(--duo-1-width)!important;height:48px!important}
+html[data-duo][data-duo-hud] #hud > .top {position:fixed!important;top:calc(var(--duo-0-top) + 8px)!important;left:calc(var(--duo-0-left) + 12px)!important;width:calc(var(--duo-0-width) - 24px)!important;z-index:10}
+html[data-duo][data-duo-hud] #hud > .top .meta.right {display:none!important}
+html[data-duo][data-duo-hud] #hud #newsTec {display:none!important}
+html[data-duo][data-duo-hud] #hud > .bottom {display:none!important}
+html[data-postura="fechado"][data-duo-hud] #hud .stage > .center {display:none!important}
+html[data-postura="fechado"][data-duo-hud] #hud .stage > .right {top:64px!important;height:calc(100dvh - 210px)!important}
+html[data-postura="fechado"][data-duo-hud] #hud #grid .tile:not(.fav),html[data-postura="fechado"][data-duo-hud] #hud #grid .tile:nth-child(n+5 of .fav) {display:none!important}
+html[data-postura="fechado"][data-duo-hud] #hud #roomBar {display:none!important}
+/* Documentos sem regiões explícitas ficam inteiros no primeiro segmento, com rolagem. */
+html[data-duo]:not([data-duo-hud]):not(:has([data-duo-region])) body {
+  box-sizing:border-box!important;position:relative!important;margin:0!important;
+  left:var(--duo-0-left)!important;top:var(--duo-0-top)!important;
+  width:var(--duo-0-width)!important;height:var(--duo-0-height)!important;overflow:auto!important;
+  contain:layout paint;
+}
+html[data-duo] [role="dialog"],html[data-duo] dialog {
+  max-width:var(--duo-0-width)!important;max-height:var(--duo-0-height)!important;overflow:auto!important;
+}
+@media (prefers-reduced-motion:reduce) {html[data-duo] {--duo-duration:0ms}}
+/* Bárbara: painel preservado no modo normal; console nas regiões do Duo. */
+html[data-duo][data-duo-product="palanteer"] body {overflow:hidden!important}
+html[data-duo][data-duo-product="palanteer"] .layout {display:block!important}
+html[data-duo][data-duo-product="palanteer"] .layout>main {
+ position:fixed;left:var(--duo-0-left);top:calc(var(--duo-0-top) + 64px);
+ width:var(--duo-0-width);height:calc(var(--duo-0-height) - 76px);overflow:auto;padding:12px!important;
+}
+html[data-duo][data-duo-product="palanteer"] body>.top {
+ position:fixed;left:var(--duo-0-left);top:var(--duo-0-top);width:var(--duo-0-width);height:44px;z-index:30;
+}
+html[data-duo][data-duo-product="palanteer"] .side {display:none}
+html[data-duo][data-duo-product="palanteer"] body.menu .side {display:block;position:fixed;left:var(--duo-0-left);top:44px;max-width:var(--duo-0-width);max-height:calc(var(--duo-0-height) - 44px);overflow:auto;z-index:40}
+html[data-duo][data-duo-product="palanteer"] .burger {display:block}
+html[data-duo][data-duo-product="palanteer"] .dashboard-eye {height:100%!important;max-height:100%;width:100%!important;object-fit:contain}
+html[data-duo][data-duo-product="palanteer"] .dashboard-assistant {
+ position:fixed!important;left:calc(var(--duo-1-left) + 12px);top:calc(var(--duo-1-top) + var(--duo-1-height) - 132px);
+ width:calc(var(--duo-1-width) - 24px);height:76px;overflow:auto;margin:0!important;z-index:20;
+}
+html[data-duo][data-duo-product="palanteer"] .dashboard-assistant h2 {display:none}
+html[data-duo][data-duo-product="palanteer"] .dashboard-assistant p {font-size:12px;margin:4px}
+html[data-duo][data-duo-product="palanteer"] .dashboard-credit {display:none}
+html[data-duo][data-duo-product="palanteer"] .mobile-nav {
+ display:flex;position:fixed;left:var(--duo-1-left);top:calc(var(--duo-1-top) + var(--duo-1-height) - 50px);
+ bottom:auto;width:var(--duo-1-width);height:50px;box-sizing:border-box;z-index:30;padding:6px!important;
+}
+html[data-duo][data-duo-product="palanteer"] #overviewScenes {grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-duo][data-duo-product="palanteer"] #overviewScenes>button {min-height:64px}
+html[data-postura="fechado"][data-duo-product="palanteer"] .dashboard-eye {display:none!important}
+html[data-postura="fechado"][data-duo-product="palanteer"] .minha-casa {top:54px!important;height:calc(100dvh - 210px)!important}
+/* No plano aberto, mercado/clima/notícias continuam disponíveis ao lado da casa. */
+html[data-postura="aberto"][data-duo-hud] #hud .stage > .center,
+html[data-postura="aberto-deitado"][data-duo-hud] #hud .stage > .center {height:calc(var(--duo-0-height)*.55 - 48px)!important}
+html[data-postura="aberto"][data-duo-hud] #hud .stage > .left,
+html[data-postura="aberto-deitado"][data-duo-hud] #hud .stage > .left {
+ display:flex!important;position:fixed!important;left:calc(var(--duo-0-left) + 12px)!important;
+ top:calc(var(--duo-0-top) + var(--duo-0-height)*.55)!important;width:calc(var(--duo-0-width) - 24px)!important;
+ height:calc(var(--duo-0-height)*.45 - 12px)!important;overflow:auto!important;min-height:0!important;
+}
+html[data-duo][data-duo-product="palanteer"] .mobile-nav {justify-content:space-around;gap:4px;background:#0e0e10;border-top:1px solid #ffffff14}
+html[data-duo][data-duo-product="palanteer"] .mobile-nav a {display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;font-size:10px;color:#a4a4ae}
+html[data-duo][data-duo-product="palanteer"] .mobile-nav a.on {color:#70eaff}
+html[data-duo][data-duo-hud] #hud[data-tab] .face .retrato,
+html[data-duo][data-duo-hud] #hud[data-tab] .face video,
+html[data-duo][data-duo-hud] #hud[data-tab] .face .ledaBusto,
+html[data-duo][data-duo-hud] #hud[data-tab] .face .ledaRosto {
+ position:absolute!important;inset:0!important;left:0!important;top:0!important;
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ transform:none!important;object-fit:contain!important;
+}
+html[data-duo][data-duo-hud] #hud > .mic::after {left:50%!important;right:auto!important;transform:translateX(-50%)!important;font-size:14px!important;top:calc(100% + 4px)!important}
+
+/* Landing Bárbara: conteúdo em uma região e ações na outra. */
+html[data-duo][data-duo-product="palanteer-landing"] body {overflow:hidden!important}
+html[data-duo][data-duo-product="palanteer-landing"] nav {position:fixed!important;left:var(--duo-0-left)!important;top:var(--duo-0-top)!important;width:var(--duo-0-width)!important;height:44px;overflow:auto;z-index:30}
+html[data-duo][data-duo-product="palanteer-landing"] nav .links,
+html[data-duo][data-duo-product="palanteer-landing"] nav .nr {display:none!important}
+html[data-duo][data-duo-product="palanteer-landing"] nav .nb {height:44px;min-height:0;padding:4px}
+html[data-duo][data-duo-product="palanteer-landing"] .hero {display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-height:0!important;padding:16px 0!important}
+html[data-duo][data-duo-product="palanteer-landing"] .hero h1 {font-size:clamp(28px,4vw,42px)!important;overflow-wrap:anywhere}
+html[data-duo][data-duo-product="palanteer-landing"] .hero .stage {display:none!important}
+html[data-duo][data-duo-product="palanteer-landing"] .hcta {display:flex;align-content:start;align-items:start;justify-content:center;flex-wrap:wrap;gap:16px;padding-top:24px}
+html[data-duo][data-duo-product="palanteer-landing"] .wrap {width:100%!important;max-width:100%!important;padding:8px;box-sizing:border-box}
+html[data-duo][data-duo-product="palanteer-landing"] .plans,
+html[data-duo][data-duo-product="palanteer-landing"] .grid3,
+html[data-duo][data-duo-product="palanteer-landing"] .duo-grid {grid-template-columns:minmax(0,1fr)!important}
+html[data-duo][data-duo-product="palanteer-landing"] body>footer {display:none}
+html[data-postura="fechado"][data-duo-product="palanteer-landing"] .hcta {position:static!important;width:auto!important;height:auto!important;padding:12px 0}
+html[data-duo][data-duo-hud] #hud .stage > .center,
+html[data-duo][data-duo-hud] #hud .orbWrap {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+html[data-duo][data-duo-hud] #hud > .top {display:grid!important}
+html[data-duo][data-duo-hud] #hud > .mic {top:calc(var(--duo-1-top) + var(--duo-1-height) - 132px)!important}
+html[data-duo][data-duo-product="palanteer"] .dashboard-eye {z-index:1!important}

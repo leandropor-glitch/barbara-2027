@@ -1,0 +1,37 @@
+/* Barbara iA palette; orbital geometry and colors live in the approved renderer. */
+:root{--bg:#0A1334;--bg2:#101D43;--card:#132147;--card2:#17274F;--line:#29416B;--line2:#3B5680;--fg:#F5F8FF;--mute:#AEC0D8;--dim:#91A7C5;--c1:#DA6F3B;--c2:#52C8ED;--c3:#267BA8;--accent:#DA6F3B;--accent-rgb:218,111,59;--accent-ink:#0A1334;--grad:linear-gradient(90deg,#DA6F3B,#FFB184);--gradA:linear-gradient(90deg,#DA6F3B,#FFB184,#F5F8FF,#DA6F3B);color-scheme:dark}
+body{background-color:#0A1334;color:#F5F8FF}.fundo{background:radial-gradient(65% 45% at 55% 0%,rgba(38,123,168,.22),transparent 75%),radial-gradient(45% 35% at 90% 35%,rgba(218,111,59,.09),transparent 75%)}
+.logo{display:flex;align-items:center;gap:7px}.barbara-mark{display:block;width:56px;height:56px;flex:none;pointer-events:none}.logo .barbara-mark{width:54px;height:48px}.brand-text{display:flex;flex-direction:column;line-height:1.08;letter-spacing:.15em}.brand-text small{font:500 9px/1.8 var(--body,system-ui);letter-spacing:.32em;color:var(--c1)}
+#eyeHero{overflow:visible;pointer-events:none}.barbara-hero{display:block;width:100%;height:100%}.plan-eye.barbara-mark{width:74px;height:62px;background:none;border:0;box-shadow:none}#assistantPhoto{width:48px;height:48px;border:0;border-radius:0;flex:none}.fixed-identity{font-size:12px;color:var(--mute);pointer-events:none}
+.gt{filter:none}.cta-a,.pill-p,.pbtn,.btn{background:linear-gradient(100deg,#DA6F3B,#EF955E);color:#0A1334}.cta-b,.st b{background:#183C67!important;box-shadow:0 0 14px rgba(38,123,168,.22)!important;color:#F5F8FF!important}.preview-note{margin:12px auto 24px;max-width:680px;text-align:center;color:var(--mute);font-size:13px}.phone-shell{background:#101D43}
+.dashboard-eye{background:none!important;box-shadow:none!important}.face,.hud[data-state] .face{border:0!important;background:none!important;box-shadow:none!important;filter:none!important;transform:none!important}.hud[data-state="speaking"] .ticks i{background:var(--line)!important}.orbWrap{overflow:visible!important}.face canvas{opacity:1!important}.entry .barbara-mark{width:112px;height:90px;margin:0 auto}.entry{background:#132147;border:1px solid #29416B}.barbara-chat{max-width:600px;margin:18px auto 8px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.barbara-chat label{display:block;color:var(--mute);font-size:13px;margin-bottom:7px}.barbara-chat .chat-line{display:flex;gap:8px}.barbara-chat input{min-width:0;flex:1;background:#0A1334;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--fg);font:inherit}.barbara-chat button{padding:10px 16px;border:0;border-radius:10px;background:var(--c1);color:#0A1334;font:600 14px var(--body,system-ui)}.barbara-chat p{white-space:pre-wrap;line-height:1.6;margin-bottom:0}.barbara-chat button:disabled{opacity:.5}.barbara-chat input:focus-visible{outline:2px solid var(--c1)}
+.full-conversation{width:min(700px,calc(100% - 32px));margin:8px auto}.full-conversation form{display:flex;flex-wrap:wrap;gap:10px}.full-conversation input{min-width:0;flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:#101D43;color:var(--fg);font:inherit}.full-conversation button{padding:12px;border-radius:10px;background:var(--c1);color:var(--bg)}.full-conversation p{flex-basis:100%;white-space:pre-wrap}.pal-casa4d{background:#101D43!important}.pal-casa4d .c4-floors button[aria-selected=true]{border-color:#DA6F3B!important;color:#DA6F3B!important}
+@media(max-width:760px){.logo .barbara-mark{width:42px;height:40px}.barbara-chat{margin-inline:12px}.barbara-chat .chat-line{flex-wrap:wrap}.barbara-chat input{flex-basis:70%}}
+
+.entry form button{background:linear-gradient(100deg,#DA6F3B,#EF955E);border:0;color:#0A1334;font-weight:700}.entry form button:hover{filter:brightness(1.08)}.entry form button:disabled{opacity:.55}.conversation-link{display:inline-block;margin-top:10px;font-size:13px;color:var(--c1)}
+
+/* Preserve the approved square render surface; geometry is elliptical inside it. */
+.dashboard-eye{width:min(100%,640px)!important;height:auto!important;aspect-ratio:1!important;margin-inline:auto!important;justify-self:center;object-fit:contain}.barbara-mark,.barbara-hero,#cv{object-fit:contain}.hud .face,.hud[data-tab="home"] .face{width:100%!important;height:auto!important;aspect-ratio:1!important}.face #cv{width:100%!important;height:auto!important;aspect-ratio:1!important}.casa-acoes button:disabled{opacity:.5;cursor:default}
+
+/* Test-only unavailable connections stay hidden despite legacy .btn display rules. */
+.casa-acoes [hidden]{display:none!important}#fullConversation button,.full-conversation button{background:#DA6F3B!important;color:#0A1334!important;border-color:#DA6F3B!important;font-weight:700}#statusText,#dashboardVoiceStatus{color:#F5F8FF!important;font-weight:500;line-height:1.45}#statusText{font-size:clamp(14px,1.1vw,16px)}
+
+/* Marca Bárbara — ordem do titular 01/12/2026. */
+.logo .brand-text{font-family:var(--body,Outfit,system-ui);font-size:24px;font-weight:700;letter-spacing:0;color:#FF811B;line-height:1.1}.logo .brand-text small{font-family:inherit;font-size:10px;font-weight:400;line-height:1.5;letter-spacing:.02em;color:#FFFFFF;white-space:nowrap}.logo .barbara-symbol{width:54px;height:54px;object-fit:contain;border-radius:0}.entry>.logo{justify-content:center;margin:0 auto 22px;gap:12px;text-decoration:none}.entry>.logo .barbara-symbol{width:76px;height:76px;margin:0}.entry>.logo .brand-text{text-align:left}@media(max-width:760px){.logo .brand-text{font-size:21px}.logo .brand-text small{font-size:9px}.logo .barbara-symbol{width:46px;height:46px}}
+
+/* Animated symbol keeps the same layout footprint as the approved static mark. */
+.logo .barbara-symbol{aspect-ratio:1;flex-shrink:0;background:transparent}
+.logo .brand-text{border:0;padding:0}
+.moreLink.logo{display:flex;justify-content:center;text-decoration:none;gap:12px}
+.architecture-logo{background:#0A1334;border-radius:10px;padding:5px 12px;letter-spacing:0;gap:7px}
+.architecture-logo .brand-text{border-left:0;padding-left:0}
+@media(max-width:520px){.architecture-logo .barbara-symbol{width:38px;height:38px}.architecture-logo .brand-text{font-size:19px}.architecture-logo .brand-text small{font-size:8px}}
+
+/* QA 01/12: consistent horizontal brand lockup and clear mobile hero spacing. */
+.logo{text-decoration:none}
+.moreLink.logo{flex-direction:row;text-transform:none}
+.moreLink.logo .brand-text small{text-transform:none}
+@media(max-width:899px){.hero .stage>#eyeHero{margin-bottom:0}}
+
+/* The architectural reference retains its original dark text on light controls. */
+body:has(.architecture-logo){color:#292a27}

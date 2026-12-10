@@ -1,0 +1,46 @@
+/* Bárbara: one whole page per tab, including the open and closed Duo. */
+html[data-barbara-shell]{--barbara-nav-height:72px;--shell-nav:calc(var(--barbara-nav-height) + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+html[data-barbara-shell] *,html[data-barbara-shell] *::before,html[data-barbara-shell] *::after{box-sizing:border-box}
+html[data-barbara-shell] body{margin:0;overflow:hidden!important;width:100%!important;height:var(--barbara-viewport-height,100dvh)!important;left:0!important;top:0!important;background:#0A1334!important}
+html[data-barbara-shell] :is(.layout,.layout>main){display:block!important;margin:0!important;width:100%!important;max-width:none!important;padding:0!important;min-height:0!important;min-width:0}
+html[data-barbara-shell] .layout>main{height:calc(var(--barbara-viewport-height,100dvh) - var(--shell-nav));overflow:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 24px max(18px,env(safe-area-inset-left,0px))!important}
+html[data-barbara-shell] :is(body>.top,.side,.veil){display:none!important}
+html[data-barbara-shell] .view{position:relative!important;inset:auto!important;width:100%!important;max-width:1360px;margin:0 auto;height:auto!important;overflow:visible!important;min-width:0}
+html[data-barbara-shell] [hidden]{display:none!important}
+html[data-barbara-shell][data-screen="barbara"] .layout>main{padding:0!important;overflow:hidden}
+html[data-barbara-shell][data-screen="barbara"] [data-view="barbara"]{height:100%!important;max-width:none;margin:0}
+html[data-barbara-shell] [data-view="barbara"] .dashboard-deck{position:relative!important;inset:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 76px!important;align-items:center!important;justify-items:center!important;gap:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:env(safe-area-inset-top,0px) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))!important;overflow:hidden!important}
+html[data-barbara-shell] [data-view="barbara"] .dashboard-eye{position:relative!important;inset:auto!important;display:block!important;width:min(100%,calc(var(--barbara-viewport-height,100dvh) - var(--shell-nav) - 92px - env(safe-area-inset-top,0px)))!important;height:auto!important;aspect-ratio:1!important;max-width:940px!important;max-height:100%!important;margin:0!important;align-self:center;object-fit:contain;transform:none!important}
+html[data-barbara-shell] [data-view="barbara"] .dashboard-assistant{position:static!important;margin:0!important;padding:0!important;width:auto!important;height:auto!important;min-height:0!important;transform:none!important;display:flex;align-items:center;justify-content:center}
+html[data-barbara-shell] [data-view="barbara"] .dashboard-assistant h2{display:none!important}
+html[data-barbara-shell] #dashboardVoiceStatus{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+html[data-barbara-shell] .dashboard-mic{display:grid!important;place-items:center!important;width:58px!important;height:58px!important;min-width:58px;min-height:58px;border-radius:50%!important;padding:15px!important;margin:0!important;touch-action:manipulation}
+html[data-barbara-shell] .dashboard-mic svg{width:28px;height:28px}
+html[data-barbara-shell] .mobile-nav{display:flex!important;position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;height:var(--shell-nav)!important;min-height:var(--shell-nav)!important;margin:0!important;padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))!important;gap:6px;justify-content:center;align-items:stretch;border-top:1px solid #29416b;background:#0a1334f5;backdrop-filter:blur(16px);z-index:1200}
+html[data-barbara-shell] .mobile-nav :is(a,button){display:flex!important;flex:1;max-width:320px!important;min-width:0;min-height:48px;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:5px 6px!important;border:0;border-radius:14px;background:transparent;color:#aec0d8;font:500 12px var(--body,system-ui);text-decoration:none;touch-action:manipulation}
+html[data-barbara-shell] .mobile-nav :is(a,button) b{font-size:24px;line-height:1;font-weight:400}
+html[data-barbara-shell] .mobile-nav :is(.on,[aria-current="page"]){color:#52c8ed;background:#52c8ed14}
+html[data-barbara-shell] .dashboard-shortcuts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+html[data-barbara-shell] .dashboard-shortcuts a{padding:12px 16px;border:1px solid #29416b;border-radius:12px;color:#aec0d8;text-decoration:none;min-height:44px}
+html[data-barbara-shell] .barbara-chat{position:static!important;inset:auto!important;width:100%!important;max-width:none!important;max-height:none!important;margin:0 0 20px!important;padding:16px;overflow:visible}
+html[data-barbara-shell] .barbara-chat .chat-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+html[data-barbara-shell] :is(input,textarea,select){font-size:16px!important;max-width:100%;min-width:0;touch-action:manipulation}
+html[data-barbara-shell] .barbara-chat input{width:100%}
+html[data-barbara-shell] #minhaCasa{position:static!important;inset:auto!important;width:100%!important;height:auto!important;margin:18px 0!important;overflow:visible!important;padding:0!important}
+html[data-barbara-shell] .house-head{flex-wrap:wrap}
+html[data-barbara-shell] .dashboard-credit{position:static!important;width:100%!important;display:block!important;transform:none!important}
+html[data-barbara-shell][data-local-app] .dashboard-credit,html[data-barbara-shell] .duo-usage-link{display:none!important}
+html[data-barbara-shell] #localWorkspace{position:static!important;inset:auto!important;width:100%!important;height:auto!important;margin:0!important;overflow:visible!important;padding:0!important}
+html[data-barbara-shell] dialog{position:fixed;inset:0!important;margin:auto!important;width:min(560px,calc(100% - 32px))!important;max-width:calc(100% - 32px)!important;max-height:calc(var(--barbara-viewport-height,100dvh) - 32px)!important;padding:22px;border:1px solid #3b5680;border-radius:20px;background:#132147;color:#f5f8ff;overflow:auto}
+@media(orientation:landscape) and (max-height:520px){html[data-barbara-shell]{--barbara-nav-height:60px}html[data-barbara-shell] [data-view="barbara"] .dashboard-deck{grid-template-rows:minmax(0,1fr) 60px!important;padding-bottom:0!important}html[data-barbara-shell] [data-view="barbara"] .dashboard-eye{width:min(100%,calc(var(--barbara-viewport-height,100dvh) - var(--shell-nav) - 64px))!important}html[data-barbara-shell] .dashboard-mic{width:48px!important;height:48px!important;min-width:48px;min-height:48px;padding:12px!important}}
+@media(prefers-reduced-motion:reduce){html[data-barbara-shell] *{scroll-behavior:auto!important}}
+
+/* Use viewport height directly: avoid percentage tracks collapsing inside nested grids. */
+html[data-barbara-shell] [data-view="barbara"] .dashboard-deck{height:calc(var(--barbara-viewport-height,100dvh) - var(--shell-nav))!important}
+
+/* The connected shell uses the same visual viewport as the native keyboard. */
+html[data-barbara-shell] .mobile-nav{top:calc(var(--barbara-viewport-top,0px) + var(--barbara-viewport-height,100dvh) - var(--shell-nav))!important;bottom:auto!important}
+html[data-barbara-shell][data-keyboard-open]{--shell-nav:0px}
+html[data-barbara-shell][data-keyboard-open] body{position:fixed;top:var(--barbara-viewport-top,0px)!important}
+html[data-barbara-shell][data-keyboard-open] .mobile-nav{display:none!important}
+html[data-barbara-shell][data-keyboard-open] .layout>main{padding-bottom:24px!important;scroll-padding-block:16px 72px}

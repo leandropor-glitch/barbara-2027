@@ -1,0 +1,9 @@
+/* Page zoom policy; camera controls inside the house view keep their own events. */
+html[data-barbara-touch]{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-block:16px 80px}
+html[data-barbara-touch] :is(input,textarea,select,[contenteditable="true"]){font-size:max(16px,1em)!important;scroll-margin-block:16px 80px;max-width:100%;min-width:0}
+html[data-barbara-touch] .entry{box-sizing:border-box;width:min(460px,100%);max-width:100%;margin-inline:auto}
+html[data-barbara-touch] .entry :is(input,select,textarea){box-sizing:border-box;width:100%}
+html[data-barbara-touch] .entry input:is([type=checkbox],[type=radio]){width:auto}
+html[data-barbara-touch] .entry :is(button,a.btn){min-height:44px}
+html[data-barbara-touch][data-keyboard-open] .entry{margin-block:12px;padding-bottom:32px}
+html[data-barbara-touch][data-keyboard-open] dialog{top:calc(var(--barbara-viewport-top,0px) + 12px)!important;bottom:auto!important;margin:0 auto!important;max-height:calc(var(--barbara-viewport-height,100dvh) - 24px)!important}

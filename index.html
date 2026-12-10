@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html data-barbara-touch lang="pt-BR" data-duo-product="barbara" data-barbara-shell data-screen="barbara">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0A1334">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Barbara iA">
+<meta name="application-name" content="Barbara iA">
+
+
+<title>Dashboard | Barbara iA</title>
+<link rel="stylesheet" href="app-fontes.css">
+<link rel="stylesheet" href="receitas.css?v=recipes20261202">
+<link rel="stylesheet" href="inicio.css">
+<link rel="stylesheet" href="celular.css">
+<link rel="stylesheet" href="painel.css?v=padrao20261203">
+<style id="painel-20261122">
+/* 22/11 Leandro: microfone fora do olho; Minha casa no dashboard; consumo discreto embaixo */
+.dashboard-deck{display:flex;flex-direction:column;align-items:center}
+.dashboard-deck{display:flex!important;flex-direction:column;align-items:center;background:transparent!important;min-height:0!important;padding:0!important}
+.dashboard-eye{position:relative!important;inset:auto!important;z-index:0!important;width:min(100%,640px)!important;height:auto!important;aspect-ratio:1!important;display:block;margin-inline:auto;justify-self:center;object-fit:contain}
+.dashboard-assistant{min-height:0!important;padding:0!important}
+html{background:#0A1334}body,.layout,main{background:transparent!important}
+#houseControlStatus:empty{display:none}
+.dashboard-assistant{position:static!important;transform:none!important;margin-top:8px;text-align:center}
+.minha-casa{margin-top:18px}.minha-casa .house-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.minha-casa-titulo{margin:0}.casa-acoes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+#overviewScenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+#overviewScenes>button,#overviewScenes>span{aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border-radius:16px;text-align:center;padding:10px;position:relative}
+.editando #overviewScenes>*{outline:1px dashed #DA6F3B80}.editando #overviewScenes>.fora{opacity:.35}
+#overviewScenes>.fora{display:none}.editando #overviewScenes>.fora{display:flex}
+.dashboard-credit.discreto{margin-top:28px;opacity:.75;transform:scale(.92);transform-origin:center top}
+</style>
+<script src="painel-casa-editar.js?v=1" defer></script>
+<style id="sem-titulos-20261122">/* 22/11 Leandro: sem título grande em cada tela */.dashboard-heading,.view>.head h1:not(#upgradeTitle),.view>.head .eyebrow{display:none!important}</style>
+
+<script src="/app-barbara/vinci/vinci-dobra.js" defer></script>
+<link rel="stylesheet" href="/app-barbara/assets/barbara-theme.css?v=final20261201"><link rel="icon" href="/app-barbara/assets/barbara-icon.png?v=final20261201" type="image/png"><link rel="stylesheet" href="/app-barbara/assets/barbara-mobile.css"><link rel="stylesheet" href="/app-barbara/assets/barbara-shell.css?v=mobile20261202">
+<script src="/app-barbara/assets/github-transport.js?v=personal20261201"></script><link rel="apple-touch-icon" href="/app-barbara/assets/barbara-icon.png?v=final20261201"><link rel="manifest" href="/app-barbara/manifest.webmanifest">
+<link rel="stylesheet" href="/app-barbara/assets/barbara-touch.css?v=mobile20261202"><script src="/app-barbara/zoom.js?v=mobile20261202"></script></head>
+<body>
+<header class="top">
+  <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-controls="side" aria-expanded="false"><i></i><i></i><i></i></button>
+  <a class="logo" href="./index.html" aria-label="Barbara iA, início"><canvas class="barbara-mark barbara-symbol" data-barbara-orbital data-barbara-variant="mark" role="img" aria-label="Símbolo Barbara iA"></canvas><span class="brand-text">Barbara iA<small>Casa Super Inteligente</small></span></a>
+  <div class="tr"><span class="plan" id="plano">Conta</span><span class="avatar" id="avatar">•</span></div>
+</header>
+<div class="layout">
+  <aside class="side" id="side">
+    <div class="sec">Conta</div>
+    <a class="sl" href="#config" data-v="config"><b>⚙</b>Configurações</a>
+    <button class="sl instalarLink" id="instalarMenu" type="button" hidden><b>⤓</b>Instalar no celular</button>
+  </aside>
+  <main>
+    <div id="instalarLugar"></div>
+    <div class="view" data-view="barbara">
+      <section class="head dashboard-heading"><h1>Dashboard</h1></section>
+      <section class="dashboard-deck" aria-label="Barbara iA e atalhos">
+        <canvas class="olho dashboard-eye" id="olho"></canvas>
+        
+        <div class="dashboard-assistant">
+          <h2 class="nomeIA">Barbara iA</h2>
+          <button class="btn pri dashboard-mic" id="dashboardMic" type="button" aria-label="Ativar microfone" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>
+          </button>
+          <p id="dashboardVoiceStatus" role="status">Toque no microfone para conversar.</p>
+        </div>
+        
+      </section>
+      
+      </div>
+<div class="view" data-view="geral" hidden><a class="dash-mini-avatar" href="#barbara" aria-label="Falar com a Barbara iA"><img src="/app-barbara/assets/barbara-icon.png?v=final20261201" alt="" width="96" height="96"></a><section class="dashboard-shortcuts" aria-label="Atalhos do dashboard"><a href="#noticias">Notícias</a><a href="#cotacoes">Cotações</a><a href="#config">Conta</a><a href="#upgrade">Consumo</a></section>
+      <div class="vx-grid"><section class="vx-panel" aria-label="Cotações"><div class="vx-ph"><span class="vx-k"><i></i>mercado</span><a class="vx-pr" href="#cotacoes" id="dashMarketAt">ver tudo</a></div><div class="mk-rows" id="dashMarket"><p class="vx-empty">Carregando cotações…</p></div></section>
+      <section class="vx-panel" aria-label="Notícias"><div class="vx-ph"><span class="vx-k"><i></i>notícias</span><a class="vx-pr" href="#noticias">ver tudo</a></div><div class="dn-list" id="dashNews"><p class="vx-empty">Carregando manchetes…</p></div></section></div>
+      <form id="barbaraChat" class="barbara-chat"><label for="barbaraQuestion">Escreva para a Barbara iA</label><div class="chat-line"><input id="barbaraQuestion" maxlength="4000" required autocomplete="off" placeholder="Como posso ajudar?"><button type="submit">Enviar</button></div><p id="barbaraAnswer" role="status" aria-live="polite"></p><a class="conversation-link" href="/app-barbara/conversa.html">Abrir conversa</a> <a class="duo-usage-link" href="#upgrade">Consumo dos testes</a></form>
+<section class="minha-casa" id="minhaCasa" aria-label="Minha casa">
+      <section class="house-head"><div><h2 class="minha-casa-titulo">Minha casa</h2><p class="sub" id="houseControlStatus"></p><p class="casa-acoes"><button class="btn" id="casaEditar" type="button" aria-pressed="false">Editar</button> <a class="btn" href="#casa4d" data-casa4d-link>Pavimentos e ambientes</a> <button class="btn" id="googleLink" type="button" hidden>Vincular Google</button><button class="btn" id="googleRefresh" type="button" hidden>Atualizar</button><button class="btn" id="googleUnlink" type="button" hidden>Desvincular Google</button></p></div><button class="power" id="housePower" aria-label="Preparar desligamento geral" disabled>⏻</button></section>
+      <section class="overview-section"><h2>Aparelhos agora</h2><div id="houseSummary" class="summary-row"><span>Consultando a casa…</span></div></section>
+      <section class="overview-section"><h2>Pavimentos e ambientes</h2><div id="houseRooms" class="house-rooms"><p>Consultando os ambientes…</p></div></section>
+      <section class="overview-section"><h2>Cenas</h2><div id="overviewScenes" class="scene-row"><p>Carregando suas cenas…</p></div></section>
+    </section><a class="card dashboard-credit discreto" href="#upgrade" aria-label="Consultar consumo dos testes">
+        <span class="credit-line"><strong>Consumo dos testes</strong><span id="usagePercent">Consultando</span></span>
+        <progress class="credit-progress" id="usageProgress" value="0" max="100" aria-label="Uso dos limites diários de teste"></progress>
+        <span class="credit-line"><small id="usageCaption">Consultando o consumo…</small><b class="btn pri" id="usageOffer">Consumo dos testes ↗</b></span>
+      </a><div hidden><span id="houseName"></span><span id="houseState"></span><span id="newsHighlight"></span><span id="quoteHighlight"></span><span id="casa4dEntitlement"></span></div><div hidden><b id="usageIncluded"></b><b id="usageReceipts"></b><b id="usageTokens"></b><h1 id="ola"></h1><p id="olaSub"></p></div>
+    </div>
+
+    <section class="view" data-view="receitas" aria-label="Receitas e boas práticas do lar" hidden></section>
+    <div class="view" data-view="casa" hidden></div>
+    <div class="view" data-view="casa4d" hidden><section class="head"><h1>Casa 4D</h1></section><div id="casa4dMount">Carregando sua planta…</div></div>
+
+    <div class="view" data-view="noticias" hidden>
+      <section class="head"><div><span class="eyebrow">Notícias</span><h1>O que está acontecendo</h1><p class="sub" id="newsAt">carregando…</p></div></section>
+      <div class="filtros" id="newsF"><button class="on" data-c="tudo">Tudo</button><button data-c="brasil">Brasil</button><button data-c="mundo">Mundo</button><button data-c="tecnologia">Tecnologia</button></div>
+      <div class="news-grid" id="newsAll"><span class="sk tall"></span><span class="sk tall"></span><span class="sk tall"></span><span class="sk tall"></span></div>
+    </div>
+
+    <div class="view" data-view="cotacoes" hidden>
+      <section class="head"><div><span class="eyebrow">Cotações</span><h1>Mercado agora</h1><p class="sub" id="cotAt">carregando…</p></div></section>
+      <div class="cot-grid" id="cotAll"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+      <p class="nota">Toque numa cotação para abrir o Google Finanças.</p>
+    </div>
+    <div class="view" data-view="config" hidden><section class="head"><h1>Configurações</h1></section><section class="card"><h3>Sua conta</h3><div id="accountDetails">Carregando seus dados…</div><p><button class="btn" id="sair" type="button">Sair da conta</button></p></section></div>
+    <div class="view" data-view="upgrade" hidden>
+      <section class="head"><h1 id="upgradeTitle">Consumo dos testes</h1></section>
+      <section class="card upgrade-panel" aria-label="Consumo dos testes">
+        <p id="planStatus">Consultando seu acesso de teste…</p>
+        <div id="planCatalog"></div>
+        <p id="creditStatus">Consultando os limites de teste…</p>
+        <div id="usageDetails"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<nav class="mobile-nav" aria-label="Navegação principal"><a href="#barbara" data-v="barbara" aria-label="Barbara iA"><b aria-hidden="true">◉</b><span>Barbara iA</span></a><a href="#geral" data-v="geral"><b aria-hidden="true">▦</b><span>Dashboard</span></a><a href="#receitas" data-v="receitas"><b aria-hidden="true">♨</b><span>Receitas</span></a><a href="#casa4d" data-v="casa4d" data-casa4d-link><b aria-hidden="true">⌂</b><span>Ambientes</span></a></nav><dialog id="houseConfirm"><h2>Confirmar comando</h2><p id="houseConfirmText"></p><p id="houseCommandResult" role="status"></p><div class="confirm-actions"><button class="btn" id="houseCancel">Cancelar</button><button class="btn pri" id="houseExecute">Confirmar</button></div></dialog><div class="veil" id="veil"></div>
+
+
+
+
+
+<script src="instalar.js?v=final20261201"></script>
+<script type="module" src="boot.mjs?v=padrao20261203"></script></body>
+</html>
